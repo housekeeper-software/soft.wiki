@@ -1,5 +1,5 @@
 version:3.0.58576
-time：2019/10/08 12:00
+  time：2019/10/08 12:00
 1. 从Chromium仓库引入 75.0.3770.80 版本的Capture代码，使用新的摄像头实现
 2. 增加了摄像头错误的上层通知：onCameraError， onCameraStateChanged
 3. 修改了摄像头编码参数，提高编码质量：
