@@ -68,3 +68,28 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 3.修改了deploy模块超时重连的功能
 4.目前已知3.0版本的最终版
 ```
+
+### Ver:3.0.59291 (2019/11/21 19:17)
+```
+1.解决终端(Intercom)一体机中只连接eth1网口不能发现总机的问题。此问题由于我们后期版本屏蔽了eth1的组播和广播包，导致
+  只有eth1网口工作时，无法识别到本机的总机。解决方法是增加通过127.0.0.1回环地址来发现本机安装的总机APP。
+  此处修改影响到OpenWRT、Linux、android，其他平板不受影响
+2.所有的移动设备终端master device = false。只有一体机、分体机button_key=01的才是主机。分体机通过load.ini中button_key判断
+  android一体机必须通过 Intercom Java层传递master_device标识判断。
+3.【主机上安装的分机模块原则上禁止使用组播和广播使用eth1(android),eth0.3(openwrt),使用此接口将导致发现包泄漏到社区网络中，并
+   最终影响到核心交换机的工作】，室内其他的设备不受此规则影响。注意，室内如有多个设备，非直接接入社区网络的设备不需要屏蔽接口，
+   容易导致室内通无法正常工作。
+4.修改代码块位于: /housekeeper/proxy/client_proxy.cc(line 101~110)
+  ```
+  #if defined(OS_ANDROID) || defined(OS_OPENWRT) || defined(OS_LINUX)
+  {
+    net::IPAddressNumber address;
+    net::ParseIPLiteralToNumber("127.0.0.1", &address);
+    net::IPEndPoint endpoint(address, client_conf_.lan_udp_broadcast_port_);
+    net::SockaddrStorage storage;
+    endpoint.ToSockAddr(storage.addr, &storage.addr_len);
+    udp_send_queue_->AddQueue(storage, udp_send_buffer_);
+  }
+  #endif
+  ```
+```
