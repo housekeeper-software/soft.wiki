@@ -79,7 +79,7 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 3.【主机上安装的分机模块原则上禁止使用组播和广播使用eth1(android),eth0.3(openwrt),使用此接口将导致发现包泄漏到社区网络中，并
    最终影响到核心交换机的工作】，室内其他的设备不受此规则影响。注意，室内如有多个设备，非直接接入社区网络的设备不需要屏蔽接口，
    容易导致室内通无法正常工作。
-4.修改代码块位于: /housekeeper/proxy/client_proxy.cc(line 101~110)
+4.修改代码块位于: /housekeeper/proxy/client/client_proxy.cc(line 101~110)
   #if defined(OS_ANDROID) || defined(OS_OPENWRT) || defined(OS_LINUX)
   {
     net::IPAddressNumber address;
