@@ -80,7 +80,6 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
    最终影响到核心交换机的工作】，室内其他的设备不受此规则影响。注意，室内如有多个设备，非直接接入社区网络的设备不需要屏蔽接口，
    容易导致室内通无法正常工作。
 4.修改代码块位于: /housekeeper/proxy/client_proxy.cc(line 101~110)
-  ~~~
   #if defined(OS_ANDROID) || defined(OS_OPENWRT) || defined(OS_LINUX)
   {
     net::IPAddressNumber address;
@@ -91,5 +90,4 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
     udp_send_queue_->AddQueue(storage, udp_send_buffer_);
   }
   #endif
-  ~~~
 ```
