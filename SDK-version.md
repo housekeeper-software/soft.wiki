@@ -93,3 +93,15 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
   因为总机侦听到任意接口，所以，总机可以在127.0.0.1地址上发现分机。此刻双方通讯都基于此ip。
   对于一体机，如果只接入eth1，其他网口均没有接入，此刻，是无法使用室内通。
 ```
+
+### Ver:3.0.0.59310 (2019/11/23 10:50)
+```
+此版本只针对OpenWRT
+1.解决通话结束Mediaplay形成僵尸进程
+2.新版本固件可以不适用mediaplay对讲，而是使用dooraccess内置声音录放模块。
+  在conf/intercom_client.json去掉"audio_bus_path": "/tmp/audio_bus_server"，即使用内置声音模块
+  否则仍然使用mediaplay
+3 修改位置：/housekeeper/stream/remote_audio_device.cc, /housekeeper/stream/audio_manager.cc
+  主要修改remote_audio_device.cc中 LetAudioServiceQuit
+  
+```
