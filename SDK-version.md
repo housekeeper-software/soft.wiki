@@ -105,3 +105,11 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
   主要修改remote_audio_device.cc中 LetAudioServiceQuit
   
 ```
+
+### Ver:3.0.0.59454 (2019/12/05 13:50)
+```
+此版本只针对OpenWRT
+1.别墅解决方案中，auto设备，因为没有开机DHCP没有及时拿到IP地址，导致组播侦听失败，从而无法收到室外机的自动发现包
+  解决方法在server/src/intercom/device/auto/device_inventory.cc
+  周期性检查eth0.2,eth0.3(openwrt)或 eth0,eth1(android)两个接口的ip地址变化情况，一旦发现有变化，则重启侦听  
+```
