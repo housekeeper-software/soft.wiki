@@ -113,3 +113,16 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
   解决方法在server/src/intercom/device/auto/device_inventory.cc
   周期性检查eth0.2,eth0.3(openwrt)或 eth0,eth1(android)两个接口的ip地址变化情况，一旦发现有变化，则重启侦听  
 ```
+
+### Ver:3.0.0.59664 (2019/12/20 17:00)
+```
+1.android Intercom SDK工作目录未初始化，导致无法在conf目录下建立多个家庭的缓存目录
+  解决方法在android../../main/android_intercom_manager.cc line(371) 
+  work_dir_ = utils::GetAppConfPath(); 
+  此处修改对系统工作没有影响
+2.intercom每次启动时从服务器获取sip配置，由于缓存，第二次获取会使用缓存的用户名和密码去请求，导致服务器直接返回该账号，
+  如果此刻移动端切换了账号，会导致服务器返回先前家庭的sip账号。
+  解决方案在：housekeeper/client/intercom_client_main.cc,line(212),将从缓存读取sip账号和密码注释掉即可。
+  具体注释214-222行。
+  修改之后，终端每次登录都将从服务器获取完整的账号。此处修改影响所有平台。
+```
