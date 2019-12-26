@@ -126,3 +126,12 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
   具体注释214-222行。
   修改之后，终端每次登录都将从服务器获取完整的账号。此处修改影响所有平台。
 ```
+
+### Ver:3.0.0.59742 (2019/12/26 10:00)
+```
+1.增加MCU版本信息上报到管理平台，Android平台和底座之间GetInfo可以获得MCU版本信息，解决方法：
+  （1）保存mcu的startup命令消息到conf/mcu.info文件，以备其他组件读取
+  （2）housekeeper/src/utils/util.cc增加解析 mcu.info的接口，在与管理平台登录时，附带mcu版本和类型信息
+2.解决IOS 13一个兼容性问题，此问题导致语音通话没有声音。解决方法如下：
+  framework/src/media/audio/ios/audio_device_ios.mm，注释掉332,333行
+```
