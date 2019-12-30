@@ -135,3 +135,15 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 2.解决IOS 13一个兼容性问题，此问题导致语音通话没有声音。解决方法如下：
   framework/src/media/audio/ios/audio_device_ios.mm，注释掉332,333行
 ```
+
+### Ver:3.0.0.59824 (2019/12/30 10:00)
+```
+1.智能家居云端协议将cmd="message"改成cmd=智能家居真实的消息名称。代码位于：
+  /server/src/smarthome/smarthome_proxy.cc line(221)  
+  proxy_message.cmd_ = "message" to proxy_message.cmd_=message->cmd_;  
+  中转服务器和移动端不需要解析payload，即可知道消息的命令名称。
+2.修改了android DNS获取的机制，SDK version >=MARSHMALLOW(6.0)即可通过android Framework获取本机active network的DNS，  
+  其他版本依然使用__system_property_get获取。
+  代码位于: /framework/net/base/dns_resoler.cc, 96-118行，同时新增AndroidNetworkLibrary.java, DnsStatus.java  
+3.此版本同时修改了中转服务器的消息推送规则，改成根据预先配置的规则来推送  
+```
