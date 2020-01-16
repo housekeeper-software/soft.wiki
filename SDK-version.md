@@ -147,3 +147,9 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
   代码位于: /framework/net/base/dns_resoler.cc, 96-118行，同时新增AndroidNetworkLibrary.java, DnsStatus.java  
 3.此版本同时修改了中转服务器的消息推送规则，改成根据预先配置的规则来推送  
 ```
+
+### Ver:3.0.0.59891 (2020/01/03 02:00)
+```
+1. 优化了OpenWRT 18声卡驱动，同时将上个版本dooraccess的松开按键播放声音改回原先的按下播放声音。
+2. 龙信升级到此版本。
+```
