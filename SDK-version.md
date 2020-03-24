@@ -153,3 +153,13 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 1. 优化了OpenWRT 18声卡驱动，同时将上个版本dooraccess的松开按键播放声音改回原先的按下播放声音。
 2. 龙信升级到此版本。
 ```
+
+### Ver:3.0.0.60553 (2020/03/24 12:00)
+```
+此版本只针对IOS
+1.  if ([UIApplication sharedApplication].applicationState !=
+      UIApplicationStateBackground) 如在子线程调用，在调试的时候触发警告。
+    解决方案，可以关闭主线程检测，或者无视之。
+2.在UI层创建 OpenGLSurface，见createSurfaceIfNeed
+3.在销毁的时候采用异步方式进行
+```
