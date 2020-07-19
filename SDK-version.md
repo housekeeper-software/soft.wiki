@@ -203,3 +203,10 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 ```
 1.将针对auto设备的android一体机无法获得IP地址的修正推广到所有的SIP device
 ```
+
+### Ver:3.0.0.62268 (2020/07/19 14:00)  
+```
+1.http_request资源释放的一个修正
+2.android，视频编解码支持MediaCodec，可以更好的利用android硬件性能，只在平板上使用，移动端依然使用FFMPEG
+3.android视频渲染使用Opengles
+```
