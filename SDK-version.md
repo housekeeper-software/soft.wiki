@@ -206,7 +206,30 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 
 ### Ver:3.0.0.62268 (2020/07/19 14:00)  
 ```
-1.http_request资源释放的一个修正
-2.android，视频编解码支持MediaCodec，可以更好的利用android硬件性能，只在平板上使用，移动端依然使用FFMPEG
+1.sip_request资源释放的一个修正
+SipRequest::~SipRequest() {
+  weak_factory_.InvalidateWeakPtrs();
+  http_request_.reset();
+}
+
+2.android，视频编解码支持 MediaCodec，可以更好的利用android硬件性能，只在平板上使用，移动端依然使用FFMPEG
+IntercomConfig，去掉了 video_render_format,影响IOS，android，Openwrt
+IntercomConfig 增加  
+~~~
+    //视频编码和解码引擎,0: FFMPEG, 1: MediaCodec, 2: MPP
+    //移动端使用FFMPEG，平板根据平台可以选择使用 FFMPEG，或者MediaCodec，只有经过仔细验证，才可以使用MPP
+
+    public int video_decode_engine;
+
+    public int video_encode_engine;
+
+    //可以强制使用某个解码器或者编码器，比如RK平台：
+    //OMX.rk.video_decoder.avc ,RK硬件解码器
+    //OMX.rk.video_encoder.avc ,RK硬件编码器
+    public String video_decode_engine_name;
+
+    public String video_encode_engine_name;
+~~~
+
 3.android视频渲染使用Opengles
 ```
