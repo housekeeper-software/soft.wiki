@@ -204,32 +204,26 @@ VAD检测然后使用静音数据替代等方法，均宣告失败，so，到此
 1.将针对auto设备的android一体机无法获得IP地址的修正推广到所有的SIP device
 ```
 
-### Ver:3.0.0.62268 (2020/07/19 14:00)  
+### Ver:3.0.0.63262 (2020/07/28 10:22)  
 ```
 1.sip_request资源释放的一个修正
 SipRequest::~SipRequest() {
   weak_factory_.InvalidateWeakPtrs();
   http_request_.reset();
 }
+2.修改了Intercom和outdoor中的视频编码和解码的架构，目的是方便扩展解码和编码引擎，并和Render模块深度整合，以便提高性能  
+  新版本在Android上增加MediaCodec编解码，可以充分利用硬件加速性能。在低配平台上效果比较显著。  
+  同时还集成了RK平台的MPP平台，但是在android上尚未达到商用的性能，因为MPP平台使用的是物理内存，目前是将编解码输出复制到虚拟内存  
+  再通过EGL渲染。从物理内存复制大块数据到虚拟内存，中间的耗时非常长，据测，在PX30，复制一帧视频耗时100毫秒，在3288上最长需要20MS  
+  因为，MPP引擎一般不需要启用，在RK平台，MediaCodec底层使用的也是MPP平台，所以，性能是足够的。  
+  另外，需要注意是的，因为MediaCodec需要针对各个厂家进行适配和验证才能广泛使用，目前只在RK平台上测试过，所以移动端依然需要使用FFMPEG  
+  作为编解码引擎。实际上，手机的性能一般比我们的平台要高，所以，使用FFMPEG不会有什么影响。
 
-2.android，视频编解码支持 MediaCodec，可以更好的利用android硬件性能，只在平板上使用，移动端依然使用FFMPEG
-IntercomConfig，去掉了 video_render_format,影响IOS，android，Openwrt
-IntercomConfig 增加  
-~~~
-    //视频编码和解码引擎,0: FFMPEG, 1: MediaCodec, 2: MPP
-    //移动端使用FFMPEG，平板根据平台可以选择使用 FFMPEG，或者MediaCodec，只有经过仔细验证，才可以使用MPP
+3.修改了Android上的渲染方式  
+  以前使用Surface的NativeWindowBuffer，直接复制RGB数据进行渲染，效率也是一般般。新版本在android上使用EGL渲染，可以充分利用GPU的渲染  
+  能力，性能进一步得到很大的提升。IOS平台一直都是使用OpenglES渲染，所以不存在效率问题。  
+  唯一的问题，这个地方需要在很多Android移动端上测试，不知道是否存在平台差异化的问题。
 
-    public int video_decode_engine;
+4.因为上述修改从而导致上层一些调用方法的改变，这个在群里已经详细描述过了。
 
-    public int video_encode_engine;
-
-    //可以强制使用某个解码器或者编码器，比如RK平台：
-    //OMX.rk.video_decoder.avc ,RK硬件解码器
-    //OMX.rk.video_encoder.avc ,RK硬件编码器
-    public String video_decode_engine_name;
-
-    public String video_encode_engine_name;
-~~~
-
-3.android视频渲染使用Opengles
 ```
