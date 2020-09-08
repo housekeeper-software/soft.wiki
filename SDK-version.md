@@ -234,3 +234,16 @@ SipRequest::~SipRequest() {
 3.所有的平台都受到影响，需要重新集成，并注意接口的变化 
 
 ```
+
+### Ver:3.0.0.64457 (2020/09/08 10:00)  
+```
+1.代理的变更  
+  (1) device中的 [media]段落不再使用，但为了兼容以前的版本，还需要正确配置 
+  (2) 代理支持G722音频编码，也兼容旧版本的G711，通过信令协商达成最终的编码格式  
+  (3) 这次修改没有对device.ini做变更，照搬以前的即可  
+2. 终端的变更  
+  (1)openwrt的intercom_client.json中 sample_rate 由8000 变成 16000，其他就是新增
+     max_audio_delay_us=4000， max_audio_playout_waiting_us=8000  
+  (2)其他所有平台，但凡sample_rate都变成16000
+
+```
