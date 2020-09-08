@@ -235,15 +235,23 @@ SipRequest::~SipRequest() {
 
 ```
 
-### Ver:3.0.0.64457 (2020/09/08 10:00)  
+### Ver:3.0.0.64458 (2020/09/08 10:00)  
 ```
 1.代理的变更  
   (1) device中的 [media]段落不再使用，但为了兼容以前的版本，还需要正确配置 
   (2) 代理支持G722音频编码，也兼容旧版本的G711，通过信令协商达成最终的编码格式  
   (3) 这次修改没有对device.ini做变更，照搬以前的即可  
+  (4) 自由品牌室外机在代理中的设备名称为:jingxi, 在load.ini中可以这么配置  
+      jingxi=icom,commonsip,genius  
+      代理只有在p2p,ext,jingxi这些设备上才会启用G722音频编码，其他的如quanshitong,ipc,camera等都没有这个选项  
+  (5) device_video_format中的early_media一般都需要配置成true  
 2. 终端的变更  
   (1)openwrt的intercom_client.json中 sample_rate 由8000 变成 16000，其他就是新增
      max_audio_delay_us=4000， max_audio_playout_waiting_us=8000  
-  (2)其他所有平台，但凡sample_rate都变成16000
-
+  (2)其他所有平台，但凡sample_rate都变成16000  
+  (3) 移动端max_audio_delay_us=80000,因为大部分场景都是互联网传输，需要高缓冲以得到更好的语音品质  
+  (4) 只有确定是局域网连接的时候才可以设置为40000.
+3.室外机的变更  
+  (1) 室外机的SIP信令处理的比较严格，包括SDP协商，既可以支持G711,也可以支持G722  
+  (2) 如室内机需要早期媒体，请在Invite之后回复183，否则只有pickup之后才会视频  
 ```
