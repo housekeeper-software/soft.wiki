@@ -279,3 +279,13 @@ OpenWRT/linux: 48K
 5. Intercom.addIntercom,支持type=2的模型，此种模式仅仅为了产品评测，可以不需要启动代理，直接对接室外机。 
    室外机的devicename必须是quanshitong ,或者 jingxi两种。可以获得音频的最低延迟。
 ```
+
+### Ver:3.0.0.64839 (2020/09/27 17:00)  
+```
+1. Intercom & Outdoor的变更  
+  (1) 上层配置音频采样频率所有平台一律为8000（包含outdoor)，其他不变。  
+  (2) 增加音频低延迟配置，可以在评测版本中获得最低的延迟(intercomconfig.audio_low_latency=true)，项目上不适用, 
+      其他平台没有这个设置
+```
+
+
