@@ -288,4 +288,23 @@ OpenWRT/linux: 48K
       其他平台没有这个设置
 ```
 
+### Ver:3.0.0.64900 (2020/10/04 17:00)  
+```
+1. 所有平台  
+  (1) 去掉了max_audio_playout_waiting_us 配置项,音频不再需要等待缓冲区充满。 
+  (2) 一般情况下，所有平台 max_audio_delay_us配置不低于 80000(这个时间值依然用来控制音频的延迟最大范围)，只有在需要最低延迟的时候可以下调   
+  (3) unlock的变更，全时通和公司自有室外机都是采用原先的unlock方式，但是某些厂家的设备需要其他方式，比如DNAKE的室外机通过RFC2833协议开门，这个  
+      开门动作需要在Intercom里完成，新版代理无法完成(新版代理完全是UDP透传)，具体方法如下：  
+      首先在IntercomClientManager增加一个方法： public String findDeviceConfigure(String proxy_id, String device_name, String key)  
+      通过proxy_id, device_name,key三个参数获取代理中配置的开锁指令，DNAKE室外机的指令是: dtmf=rfc2833:*,480  
+      要想读出这个指令，需要 findDeviceConfigure("xxx","dnake","dtmf"),这里假设室外机的名字是 dnake.  这个方法返回 rfc2833:*,480  
+      *：表示星号键开锁，如果是其他就换一下，480是标准配置，可以不用修改。  
+      具体的开锁是： intercom.sessionManager.sendDTMF(session_id, "rfc2833:#,480");  
+      如果上述方法没有读取到 dtmf的配置，则用intercom.sessionManager.unlock(session_id)即可。否则用新的方法  
+2. android  
+   android平板和室外机依然推荐使用 opensles音频架构，目前应该不会出现抖动现象。音频的品质和时延要好过AudioTrack/AudioRecord。   
+   android移动端依然采用Java音频架构，确保兼容性。  
+3. 这个版本增加了音频Packet loss concealment (PLC)算法，可以对audio传输过程中的丢包进行适当的补偿，从而增加音频的连续性。  
+4. 优化了录像回放，声音比较流畅。  
+```
 
