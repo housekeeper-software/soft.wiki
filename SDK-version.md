@@ -291,7 +291,7 @@ OpenWRT/linux: 48K
 ### Ver:3.0.0.64948 (2020/10/04 17:00)  
 ```
 1. 所有平台  
-  (1) 去掉了max_audio_playout_waiting_us 配置项,音频不再需要等待缓冲区充满。 
+  (1) 去掉了max_audio_playout_waiting_us 配置项,音频不再需要等待缓冲区充满。  
   (2) 一般情况下，所有平台 max_audio_delay_us配置不低于 80000(这个时间值依然用来控制音频的延迟最大范围)  
       ***正式版本：max_audio_delay_us=120000(120MS),可以保证云端呼叫丢弃的概率不超过5%，通话很连续 ****  
       ***评测版本：max_audio_delay_us=40000(40MS),可以保证直连室外机的情况下正常通话，丢弃概率低于5%，通话连续，用全时通双目通话延迟可以控制在300MS以内***  
@@ -305,6 +305,7 @@ OpenWRT/linux: 48K
       具体的开锁是： intercom.sessionManager.sendDTMF(session_id, "rfc2833:#,480");  
       如果上述方法没有读取到 dtmf的配置，则用intercom.sessionManager.unlock(session_id)即可。否则用新的方法  
 2. android  
+   android 室外机和室内机增加 audio_low_latency参数，只是在产品评测的时候设置为true，其他情况一律不要管(默认为false)，移动端不需要设置  
    android平板和室外机依然推荐使用 opensles音频架构，目前应该不会出现抖动现象。音频的品质和时延要好过AudioTrack/AudioRecord。   
    android移动端依然采用Java音频架构，确保兼容性。  
 3. 这个版本增加了音频Packet loss concealment (PLC)算法，可以对audio传输过程中的丢包进行适当的补偿，从而增加音频的连续性。  
