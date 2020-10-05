@@ -309,6 +309,7 @@ OpenWRT/linux: 48K
    android平板和室外机依然推荐使用 opensles音频架构，目前应该不会出现抖动现象。音频的品质和时延要好过AudioTrack/AudioRecord。   
    android移动端依然采用Java音频架构，确保兼容性。  
 3. 这个版本增加了音频Packet loss concealment (PLC)算法，可以对audio传输过程中的丢包进行适当的补偿，从而增加音频的连续性。  
+   通过静态测试，随机丢包在30%以内，依然可以恢复出相对流畅的音频    
 4. 优化了录像回放，声音比较流畅。  
 ```
 
