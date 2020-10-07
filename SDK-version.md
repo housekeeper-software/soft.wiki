@@ -311,6 +311,15 @@ OpenWRT/linux: 48K
    android移动端依然采用Java音频架构，确保兼容性。  
 3. 这个版本增加了音频Packet loss concealment (PLC)算法，可以对audio传输过程中的丢包进行适当的补偿，从而增加音频的连续性。  
    通过静态测试，随机丢包在30%以内，依然可以恢复出相对流畅的音频    
-4. 优化了录像回放，声音比较流畅。  
+4. 优化了录像回放，声音比较流畅。 
+5. 声音保存  
+   无需在SDK中设置，只需要在指定位置创建record.mark  
+   android: /sdcard/data/audio/record.mark
+   openwrt: /etc/config/jxapp/audio/record.mark  
+   other: application dir/audio/record.mark  
+   IOS: not support  
+   远端声音文件名: far_当前时间.pcm  
+   近端声音文件名: near_当前时间.pcm  
+   均保存在 record.mark同级目录下  
 ```
 
