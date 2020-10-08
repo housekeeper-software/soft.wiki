@@ -321,5 +321,7 @@ OpenWRT/linux: 48K
    远端声音文件名: far_当前时间.pcm  
    近端声音文件名: near_当前时间.pcm  
    均保存在 record.mark同级目录下  
+6. 除了openwrt,所有平台都集成WebRTC 3A模块(增益，去噪，回声消除)，openwrt依然使用speexdsp.  
+   增加： audio_play_agc_compression_gain_db，audio_send_agc_compression_gain_db两个参数，用作增益之用。 
 ```
 
