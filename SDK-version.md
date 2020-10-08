@@ -288,7 +288,7 @@ OpenWRT/linux: 48K
       其他平台没有这个设置
 ```
 
-### Ver:3.0.0.64948 (2020/10/04 17:00)  
+### Ver:3.0.0.64998 (2020/10/08 17:00)  
 ```
 1. 所有平台  
   (1) 去掉了max_audio_playout_waiting_us 配置项,音频不再需要等待缓冲区充满。  
@@ -323,5 +323,6 @@ OpenWRT/linux: 48K
    均保存在 record.mark同级目录下  
 6. 除了openwrt,所有平台都集成WebRTC 3A模块(增益，去噪，回声消除)，openwrt依然使用speexdsp.  
    增加： audio_play_agc_compression_gain_db，audio_send_agc_compression_gain_db两个参数，用作增益之用。 
+   play,send可以设置不同的参数，因为对端设备和本机设备喇叭的功率未必相同。compression_gain_db对音量提升作用很大。webrtc官方默认为9，SDK默认为20  
 ```
 
