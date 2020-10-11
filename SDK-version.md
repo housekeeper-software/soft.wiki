@@ -326,3 +326,23 @@ OpenWRT/linux: 48K
    play,send可以设置不同的参数，因为对端设备和本机设备喇叭的功率未必相同。compression_gain_db对音量提升作用很大。webrtc官方默认为9，SDK默认为20  
 ```
 
+### Ver:3.0.0.65043 (2020/10/12 08:00)  
+```
+1. Intercom  
+  (1) IntercomSession增加peer_device_name,保存呼叫的设备名称,类似quanshitong,可用于FindDeviceConfigure。  
+      FindDeviceConfigure(proxy_id,device_name,key),返回value,proxy_id:就是该呼叫走的哪个代理,intercomsession中有记录  
+      device_name：peer_device_name  
+      key:"dtmf"  
+      value:返回通过dtmf开锁的字串  
+      然后使用IntercomSessionManager.sendDTMF(session_id,value)即可开锁。  
+      类似： String value =intercom.clientManager.findDeviceConfigure(proxy.proxy_id, session.peerDeviceName, "dtmf"); 
+            if(value != null){
+                 intercom.sessionManager.sendDTMF(session_id, value);
+            }else{
+                 intercom.sessionManager.unLock(session_id); 
+            }
+      全时通设备实际上也支持这种方式开锁，是星号键，有别于DNAKE的#。  
+      sendDTMF也可以用于发送任意的按键，如果有需要的话。  
+  (2) IOS版本修正一个bug
+  (3) outdoor也支持DTMF开锁(可以定义是 *,#)
+```
