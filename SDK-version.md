@@ -360,7 +360,85 @@ OpenWRT/linux: 48K
       
       一体机： 
       一体机由java端直接控制MCU，所以可以直接通过callback收到 485协议内容，也可以直接写入MCU，MCU再转给485设备。  
-      但是，此刻就没有转发其他设备的功能，只能由当前接入485设备的直接控制。  如果需要转发，只能将消息再次打包成智能家居消息，然后通过SMarthome接口发出去。  
+      但是，此刻就没有转发其他设备的功能，只能由当前接入485设备的直接控制。  
+      如果需要转发，只能将消息再次打包成智能家居消息，然后通过SMarthome接口发出去。  
+~~~   
+  void MainApp::OnMCUMessageArrival(uint8_t type, bool ack, uint8_t result,
+                                  const std::string &message) {
+  if (!loop_->task_runner()->BelongsToCurrentThread()) {
+    loop_->PostTask(FROM_HERE, base::Bind(&MainApp::OnMCUMessageArrival,
+                                          weak_factory_.GetWeakPtr(),
+                                          type,
+                                          ack,
+                                          result,
+                                          message));
+  } else {
+    if (type == mcu::MESSAGE_TYPE_STARTUP_NUM) {
+      base::FilePath mark = utils::CombineFilePath(work_dir_, "auto_restart.dat");
+      if (!base::PathExists(mark)) {
+        LightOn(3);
+      } else {
+        base::DeleteFile(mark, false);
+      }
+
+      Json::Value root;
+      Json::Reader reader(Json::Features::strictMode());
+      if (!reader.parse(message, root, true)) {
+        return;
+      }
+      std::string cmd = root["cmd"].asString();
+      if (cmd == "startup") {
+        context_->device_start_count_ = root["num"].asUInt();
+        LOG(INFO) << "embedded restart count:" << context_->device_start_count_;
+        {
+          base::FilePath mcu_conf_file = utils::GetAppConfPath("mcu.info");
+          base::WriteFile(mcu_conf_file, message.data(), message.size());
+        }
+
+        if (context_->device_start_count_ > 0) {
+          return;
+        }
+      }
+    } else if (type == mcu::MESSAGE_TYPE_MCU) {
+      /**
+      * MCU消息我们包装到智能家居消息体中
+      */
+      IntercomInstance *instance = GetIntercom(std::string());
+      if (instance == nullptr)
+        return;
+      
+      //一体机应该从本机代理直接转发，所以首先要查找到本地代理， 底座也是通过本机代理转发的    
+      const client::IntercomProxy *proxy = instance->GetProxyId(utils::SystemIdentity::GetInstance()->system_id());
+      if (proxy) {
+        std::vector<client::NetDeviceItem> device = proxy->getdevice("security");
+        if (!device.empty()) {
+          std::unique_ptr<smarthome::SmartHomeMessage> smarthome_message(
+            new smarthome::SmartHomeMessage());
+          smarthome_message->from_ = context_->net_client_.client_id_;
+          smarthome_message->cmd_ = smarthome_switchs::kmcudevice;
+          smarthome_message->content_ = message;
+          smarthome_message->proxy_id_ = proxy->proxy_id_;
+          smarthome_message->to_ = device[0].name_;
+          smarthome_message->message_source_ = smarthome::SmartHomeMessage::SOURCE_DEVICE;
+          if (instance->client_.get()) {
+            std::unique_ptr<base::Bundle> bundle(new base::Bundle());
+            bundle->PutString("scheme", smarthome_switchs::kScheme);
+            if (proxy->lan_online()) {
+              bundle->PutInt("router", (int) protocol::Router::LAN);
+              bundle->PutString("client", proxy->lan_proxy_->net_client_->ToJson());
+            } else if (proxy->wan_online()) {
+              bundle->PutInt("router", (int) protocol::Router::PROXY);
+              bundle->PutString("client", proxy->wan_proxy_->net_client_->ToJson());
+            }
+            bundle->PutString("message", smarthome_message->ToJson());
+            instance->client_->SendIntercomMessage(std::move(bundle));
+          }
+        }
+      }
+    }
+  }
+}
+~~~ 
  (2) 设备配置中包含level.ini文件，以前只是配置安防设备的掩码，现在增加配置外部串口的波特率。  
  (3) 优化各个平台的音频启动顺序    
      windows platform: DirectX DMO support: audio session call sequence:  
