@@ -346,3 +346,37 @@ OpenWRT/linux: 48K
   (2) IOS版本修正一个bug
   (3) outdoor也支持DTMF开锁(可以定义是 *,#)
 ```
+
+### Ver:3.0.0.65108 (2020/10/15 08:00)  
+```
+1. Intercom  
+  (1) SDK API 去掉 SmartHomeManager.sendMCUMessage 方法，可以通过SmartHomeManager.sendMessage直接发送自定义消息  
+      MCU消息收发在过去的版本一直存在，但从未使用过。 收发过程如下： 
+      先说在分体机上工作原理： 
+
+      比如底座或者一体机通过串口外接485协议设备。  
+      单片机收到485协议消息(一般是二进制)，需要转换成16进制字符串，并打包到 json的data=节点中。由底座intercom终端接收到并再次打包到Smarthome消息中  
+      转发给代理模块。 代理模块转发给这个家庭中所有在线的终端。 终端通过callback收到上述消息，解包还原即可获得485的消息内容。  
+      
+      一体机： 
+      一体机由java端直接控制MCU，所以可以直接通过callback收到 485协议内容，也可以直接写入MCU，MCU再转给485设备。  
+      但是，此刻就没有转发其他设备的功能，只能由当前接入485设备的直接控制。  如果需要转发，只能将消息再次打包成智能家居消息，然后通过SMarthome接口发出去。  
+ (2) 设备配置中包含level.ini文件，以前只是配置安防设备的掩码，现在增加配置外部串口的波特率。  
+ (3) 优化各个平台的音频启动顺序    
+     windows platform: DirectX DMO support: audio session call sequence:  
+     InitRecording->InitPlayout->AttachAudioBuffer->StartPlayout->StartRecording       
+     IOS platform: audio session call sequence:  
+     AttachAudioBuffer->InitRecording->InitPlaytout->StartPlaytout->StarRecording    
+(4) 修改WebRTC的编译控制  
+    不再通过平台来区分编译选项，改成由编译宏来控制  
+    1.移动端： -DENABLE_WEBRTC -DWEBRTC_USE_MOBILE  
+    2.Desktop(windows, linux)  -DENABLE_WEBRTC  
+    3.Openwrt：openwrt也有libwebrtc.a，但是需要编译到libframework.so中， 编译宏： -DENABLE_WEBRTC -DWEBRTC_USE_MOBILE  
+    以上平台如果不提供上述宏，则默认使用speexdsp。   目前openwrt不需要音频处理，所以不用编译进去。  
+    -DWEBRTC_USE_MOBILE: 表示fixed point工作模式，没有这个宏，则使用浮点。   
+    通过-DEAC_FORCE_USE_SPEEX,可以强制平台使用 speexdsp 做为回音消除的引擎。  
+(5) 室外机自动发现功能修改了一个bug，此bug在室内机部分由袁东修复。 此bug导致无法准确探测对端设备的离线。    
+(6) 完善android AAudio引擎。  
+    AAudio在 API 26 (android 8.0) 才引入的新的音频架构,具有比Opensles更高的性能和更低的延迟(初步估计延迟减少30~40MS)， 
+    通过动态加载方式引入libaaudio.so, 并从android最新 source code中导入AAudio.h，在具体使用中，通过API Level来控制方法的使用。  
+```
