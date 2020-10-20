@@ -458,3 +458,12 @@ OpenWRT/linux: 48K
     AAudio在 API 26 (android 8.0) 才引入的新的音频架构,具有比Opensles更高的性能和更低的延迟(初步估计延迟减少30~40MS)， 
     通过动态加载方式引入libaaudio.so, 并从android最新 source code中导入AAudio.h，在具体使用中，通过API Level来控制方法的使用。  
 ```
+
+### Ver:3.0.0.65174 (2020/10/20 09:00)  
+```
+1. Camera在移动平台上缩放优化  
+   Android平台增加CaptureConfig.screen_portrait ,如果是平板，并且要设置为竖屏工作模式的场景下设置为true，其他任何场景都是false  
+   竖屏模式下，摄像头分辨率的选择要高于640X480，以便在剪裁之后图像角度不至于太过狭窄。  
+2. android surface绿边的问题优化  
+  
+```
