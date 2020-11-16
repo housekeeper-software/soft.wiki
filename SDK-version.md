@@ -482,10 +482,14 @@ OpenWRT/linux: 48K
   
 ```
 
-### Ver:3.0.0.65489 (2020/11/16 14:44)  
+### Ver:3.0.0.65501 (2020/11/16 14:44)  
 ```
 1. 适配天猫精灵版本，天猫精灵版本主要有两个问题：  
    （1）CPU占用高，这个通过启用MTK的硬件编解码进行优化  
    （2）通话一段时间资源耗尽。这个应该按照天猫精灵的要求，语音采样率必须使用32K，其他频率会导致MTK音频服务内存泄漏。  
-  
+2. Android版本IntercomConfigure.VideoCodecConfig,增加media_codec_encoder_color_format参数  
+   在android平台，但凡用到MediaCodec编解码视频的都需要配置这个参数： 
+   RK平台：media_codec_encoder_color_format = 0x15 
+   MTK平台：media_codec_encoder_color_format = 0x13  
+   硬件编码H264，要求输入的原始视频图像的格式。 0x15:等价于NV12, 0x13等价于YUV420P  
 ```
