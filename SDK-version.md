@@ -543,3 +543,20 @@ OpenWRT/linux: 48K
 1. 更换授权加密KEY。  
    由于给客户提供了通用KEY工具，所以，在授权过程中更换了新的KEY
 ```
+
+### Ver:3.0.0.66182 (2020/12/26 10:00)  
+```
+1. 修正ffmpeg的一个bug。  
+  old:   
+inline void ScopedPtrAVFreePacket::operator()(void *x) const {
+  AVPacket *packet = static_cast<AVPacket *>(x);
+  av_packet_unref(packet);
+  delete packet;
+}
+newest:  
+   inline void ScopedPtrAVFreePacket::operator()(void *x) const {
+  AVPacket *packet = static_cast<AVPacket *>(x);
+  av_packet_free(&packet);
+}  
+  chromium 使用 new AVPacket，由old方式可以释放，housekeeper使用av_packet_alloc，则必须通过下面的方式释放，否则存在内存异常
+```
