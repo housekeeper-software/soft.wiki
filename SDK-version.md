@@ -614,3 +614,24 @@ newest:
 1. 为了方便跟踪调试，对每通会话进行记录。client，server,outdoor在log目录下生成响应前缀+session_id.msg文件  
    该文件记录指定会话的呼叫和应答信息。此功能只有loglevel=0的时候生效。    
 ```
+
+### Ver:4.0.0.67306 (2021/3/08 19:00)  
+```
+1. 修正JPEG解码的兼容性问题，在某些平台上JPEG解码输出格式为AV_PIX_FMT_YUVJ444P,需要转码。下一个版本考虑使用libjpeg-turbo作为JPEG编解码器。  
+2. 修正切换前后摄像头的问题。  
+3. 室外机SDK 增加Opengl 渲染视频图像。支持YUV420P、NV21、RGBA格式输入。  
+4. 所有平台支持外部视频编码。 因而在SDK层增加一个回调方法:   
+   ~~~
+   底层需要上层提供编码数据的会产生这个callback，结束编码也会callback，state不同。  
+   如果MediaConfig设置编码宽高为0，此刻width,height=0。此刻上层可以用任意分辨率编码。
+   void onRequestExternalVideoFrameEncode(int state, int width, int height);  
+  
+   同时：  
+    public boolean start(String intercom_conf,
+                       String sip_conf,
+                       String port_conf,
+                       boolean use_extern_encoder);  
+    室内机和移动端 use_extern_encoder =false即可。还是由SDK内部实现。  
+   ~~~ 
+   此方法目前可能用于地平线平台的室外机。因为底层编码考虑到通用性，效率有所损失，而地平线平台硬件性能很差，所以需要上层提供更加高效的编码。
+```
