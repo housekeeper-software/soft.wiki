@@ -680,4 +680,11 @@ newest:
 ```
 1. 安防中对于强制报警没有处理布防之后的超时，因而可能立即报警。此问题在3.0中一直存在。目前在4.0中修正  
 ```
+### Ver:4.0.0.69171 (2021/6/25 12:00)  
+```
+1. 在以下位置放置一个debug.mark，可以阻止在部署之后删除 update目录  
+   openwrt: /etc/config/jxapp  
+   android: /sdcard/data/doorkeeper/server  
+```
+
 
