@@ -687,4 +687,9 @@ newest:
    android: /sdcard/data/doorkeeper/server  
 ```
 
+### Ver:4.0.0.69288 (2021/7/1 10:00)  
+```
+1. 修改激活机制，只保留 http://auth.house-keeper.cn/api/activeCode 激活地址，详细见wiki  
+2. 增加了外部视频解码器的机制，但目前平台上用不到，可能会在linux上用到。  
+```
 
