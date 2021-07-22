@@ -692,4 +692,10 @@ newest:
 1. 修改激活机制，只保留 http://auth.house-keeper.cn/api/activeCode 激活地址，详细见wiki  
 2. 增加了外部视频解码器的机制，但目前平台上用不到，可能会在linux上用到。  
 ```
+### Ver:4.0.0.69650 (2021/7/21 17:00)  
+```
+1. 修改了IOS下的JPEG编码问题，Videotoolbox不支持JPEG编码，切换到软编码  
+2. 增加包名白名单，这样可以不用激活  
+```
+
 
