@@ -703,3 +703,29 @@ newest:
 1. 室外机OnSIPDTMF增加 from参数，用于知道发送DTMF的源地址  
 ```
 
+### Ver:4.0.0.70665 (2021/10/19 20:00)  
+```
+1. android 版本(intercom,outdoor)回音消除引擎升级到webrtc 2021版本，对对方的音频流不做任何处理  
+   只对录制流进行回音消除，去噪，高通滤波，如有必要，上层可打开增益，默认不开启。  
+   详细参数如下：  
+~~~
+  dictionary_set(d, APM_PRE_AMPLIFIER_ENABLED, "1");
+  dictionary_set(d, APM_HIGH_PASS_FILTER_ENABLED, "1");
+  dictionary_set(d, APM_ECHO_CANCELLER_ENABLED, config_.enable_aec ? "1" : "0");
+  //一般情况下，不需要使用 AECM，未来可能被google废弃，我们直接使用 AEC3
+  //dictionary_set(d, APM_ECHO_CANCELLER_MOBILE_MODE, "1");
+  dictionary_set(d, APM_NOISE_SUPPRESSION_ENABLED, "1");
+  dictionary_set(d, APM_TRANSIENT_SUPPRESSION_ENABLED, "1");
+  if (config_.capture_agc_level > 0) {
+    dictionary_set(d, APM_GAIN_CONTROL_ENABLED, "1");
+    dictionary_set(d, APM_GAIN_CONTROLLER2_ENABLED, "1");
+    dictionary_set(d, ADAPTIVE_DIGITAL_ENABLED, "1");
+  }
+
+  dictionary_set(d, APM_VOICE_DETECTION_ENABLED, "1");
+  dictionary_set(d, APM_RESIDUAL_ECHO_DETECTOR_ENABLED, "1");
+  dictionary_set(d, APM_LEVEL_ESTIMATION_ENABLED, "1");
+~~~  
+   IOS和底座依然使用旧的引擎
+2. 修改底座从3.0升级到4.0的一个bug  
+```
