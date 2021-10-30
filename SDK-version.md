@@ -749,7 +749,40 @@ newest:
    一般情况下用不到speexdsp 回音消除，平板和手机可以直接使用webrtc  
    低端设备如MT7628，因为主频和性能太低，无法正常使用（CPU跑满），只能使用DSP消回声。  
    
-2. 更新speexdsp到 1.2.0,可以支持 arm64 neon。  
-3. 此版本为音频处理优化的最终版本，在各个自产设备中均有验证   
+2. 更新speexdsp到 1.2.0,可以支持 arm64 neon。    
 
+```
+
+### Ver:4.0.0.70803 (2021/10/30 17:00) 
+```
+1. android各SDK进一步优化声音处理。已经验证过了armv7-A, arm64两个平台。  
+   修改了java上层接口，增加两个关于音频的高级定制参数：    
+    public String audio_render_apm_config;  
+    public String audio_capture_apm_config;  
+    可以使用 name=value;name=value;...组合多个参数。一旦设置audio_capture_apm_config,以前的参数设置均无效。  
+    只在公司自研设备上使用定制化的音频处理参数。手机端依然使用以前的配置方法。 
+    以下的配置只是实例，实际上还包含其他很多参数，可以精确控制音频处理的机制：  
+       mediaConfig.audio_capture_apm_config = "apm:pre_amplifier_enabled=1;" +
+      "apm:high_pass_filter_enabled=1;" +
+     "apm:echo_canceller_enabled=1;" +
+     "apm:echo_canceller_mobile_mode=0;" +
+      "apm:noise_suppression_enabled=1;" +
+      "apm:noise_suppression_level=2;" +
+      "apm:transient_suppression_enabled=1;" +
+     "apm:gain_control_enabled=1;" +
+     "apm:gain_control_mode=2;" +
+     "apm:gain_controller2_enabled=1;" +
+      "apm:gain_controller2_fixed_digital_gain_db=20;" +
+     "apm:adaptive_digital_enabled=1;" +
+     "apm:adaptive_digital_level_estimator=1;" +
+     "apm:residual_echo_detector_enabled=1;" +
+      "apm:voice_detection_enabled=1;" +
+      "apm:level_estimation_enabled=1;";
+
+    mediaConfig.audio_render_apm_config = "apm:noise_suppression_enabled=1;" +
+      "apm:noise_suppression_level=2;" +
+      "apm:gain_controller2_enabled=1;" +
+      "apm:gain_controller2_fixed_digital_gain_db=20;" +  
+      "apm:adaptive_digital_enabled=1;";   
+  
 ```
