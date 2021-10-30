@@ -784,5 +784,8 @@ newest:
       "apm:gain_controller2_enabled=1;" +
       "apm:gain_controller2_fixed_digital_gain_db=20;" +  
       "apm:adaptive_digital_enabled=1;";   
+
+2.此版本在android平台上增加对远端音频（即将用来播放）的增益和去噪功能。手机端切莫使用。  
+  自研设备谨慎使用，除非声音太小。通过配置： mediaConfig.audio_render_apm_config即可。  
   
 ```
