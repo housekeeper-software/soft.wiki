@@ -789,3 +789,13 @@ newest:
   自研设备谨慎使用，除非声音太小。通过配置： mediaConfig.audio_render_apm_config即可。  
   
 ```
+
+### Ver:4.0.0.70814 (2021/11/1 10:00) 
+```
+1. 主要优化webrtc参数和方法。  
+   intercom，outdoor可以将audio samplerate改成16000，以提高音频品质。  
+   16K的采样率将使用G722编码。但可以支持对端8K的采样率（通过SIP协商）  
+2. linux(x86/arm)采用alsa的硬件延迟作为webrtc的延迟参数，这样效果更好。  
+   但是android只能使用固定延迟。  
+  
+```
