@@ -153,7 +153,7 @@
 上面define中最后是_VALUE的是默认值，如果不设置的话，就是这个值。  
 举例，如果想设置AudioProcessing::PreAmplifier 和  AudioProcessing::HighPassFilter
 则给出如下字符串： 
-APM_PRE_AMPLIFIER_ENABLED=1;apm:high_pass_filter_enabled=1;
+apm:pre_amplifier_enabled=1;apm:high_pass_filter_enabled=1;
 ~~~
 
 # 参数说明  
