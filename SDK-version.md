@@ -863,3 +863,12 @@ newest:
 ```
 1. 修正代理中的一个bug，导致室内机无法开锁。
 ```
+
+### Ver:4.0.0.72630 (2022/04/20 15:00) 
+```
+此版本修正代理中关于IPC的两个问题
+1. libcurl新版本对RTSP支持存在bug，https://github.com/curl/curl/pull/4750
+2. IPC device代码中的一个bug
+```
+
+
