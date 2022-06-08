@@ -911,3 +911,8 @@ newest:
 3.outdoorproxy的TCL中心管理机通话的崩溃  
 4.outdoor增加YUV处理的接口  
 ~~~
+
+### Ver:4.0.0.73016 (2022/06/08 12:00)
+~~~
+1.android Intercom,Outdoor增加 YuvConvertor,提高yuv转换得效率 
+~~~
