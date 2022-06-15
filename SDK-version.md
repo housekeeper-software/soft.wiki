@@ -916,3 +916,8 @@ newest:
 ~~~
 1.android Intercom,Outdoor增加 YuvConvertor,提高yuv转换得效率 
 ~~~
+
+### Ver:4.0.0.73083 (2022/06/18 7:00)
+~~~
+1.android Intercom,Outdoor增加 RgaConvertor,提高yuv转换得效率,此功能只能在rockchip android 8.0之后的平板上使用
+~~~
