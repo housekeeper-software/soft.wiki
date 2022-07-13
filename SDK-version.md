@@ -922,9 +922,10 @@ newest:
 1.android Intercom,Outdoor增加 RgaConvertor,提高yuv转换得效率,此功能只能在rockchip android 8.0之后的平板上使用
 ~~~
 
-### Ver:4.0.0.73291 (2022/07/13 08:00)
+### Ver:4.0.0.73292 (2022/07/13 10:00)
 ~~~
-1.修正代理中有关rtsp协议的两个问题
+1.修正代理中有关rtsp协议的三个问题
   1)sdp检查过于严格，因为rtsp中的sdp没有媒体流地址和端口导致解析失败 
   2)rtsp协议实现中少了指定stream_url
+  3)如果没有找到音频流，不再设置
 ~~~
