@@ -935,3 +935,10 @@ newest:
 1.修正访客录像的bug，这个bug存在于2021年下半年的所有历史版本中。
 2.Intercom音频格式必须是8K，单声道。否则会引起很多不兼容的问题
 ~~~
+
+### Ver:4.0.0.73731 (2022/09/04 18:00)
+~~~
+1.重新编译所有android SDK，不再编译debug版本。sdk包格式也略有变化，java目录包含所有java文件，cmake目录包含v7,v8两个平台的so
+2.增加imageproc工程，提供rockchip 平台的RGA Java调用接口。只能在测试过的平台使用。
+3.Intercom,outdoor两个项目都继承了RGA 2D图像变换java接口。imageproc库可以独立使用。
+~~~
