@@ -953,3 +953,34 @@ newest:
 ~~~
 1.4.0版本中通过UDP自动发现方式部署存在bug，现在已经修复。此问题一直存在于4.0版本中，3.0版本无问题。
 ~~~
+
+### Ver:4.0.0.74819 (2023/01/09 18:00)
+~~~
+1. 室外机SDK增加SSDP协议实现，用于在局域网内发现设备。具体用法参考android outdoor demo。  
+   最终使用 239.255.255.250:1900 这个标准组播地址，室内机发现室外机通常的包信息如下：   
+   
+    NOTIFY * HTTP/1.1
+    HOST: 239.255.255.250:1900
+    CACHE-CONTROL: max-age=60  #60秒超时
+    LOCATION: http://192.168.180.70:18080 #http接口地址
+    SIP: <sip:123456@192.168.180.70:5060> #SIP呼叫账号
+    NT: urn:genius-intercom:device:outdoor #这里必须按照这种格式进行设置，genius-intercom:表示京希门禁，outdoor：表示室外机
+    NTS: ssdp:alive
+    USN: uuid:123456 # 这里可用平板SN做MD5即可
+    SERVER: Linux/1.0 UPnP/1.1 Villa-Outdoor/1.0.0 # 这里描述OS版本，产品版本等信息
+
+   室内机的信息类似： 
+    NOTIFY * HTTP/1.1
+    HOST: 239.255.255.250:1900
+    CACHE-CONTROL: max-age=60
+    LOCATION: http://192.168.180.2:18080
+    SIP: <sip:987654321@192.168.180.2:5060>
+    NT: urn:genius-intercom:device:indoor
+    NTS: ssdp:alive
+    USN: uuid:987654321
+    SERVER: Android/11 UPnP/1.1 Villa-Indoor/1.0.0
+
+    这里的IP地址已经在收包的时候替换过了，可能和发送端设置的不同。所以，发送端不是很关心自己的IP到底是什么，一般而言，也没法真正确定自己的ip，因为组播  
+    发送的时候，需要绑定不同的网卡，网卡可能有多个，ip各不相同。对方看到的ip一定是可达的ip地址。  
+    这些都在SDK内部处理了，上层只会收到设备上线或者下线的通知。
+~~~
