@@ -989,3 +989,12 @@ newest:
 ~~~
 1. SSDP协议实现修正几个问题。配置增加 enable_loopback设置，当enable_loopback=false，则不会收到自己发送的组播包。
 ~~~
+
+### Ver:4.0.0.77638 (2023/08/23 18:00)
+~~~
+1. 增加dnake的梯口机的支持。
+  (1) 需要增加一个dnake设备在load.ini中
+  (2) 增加dnake目录，包含完整的device.ini,ip.dat
+  (3) opendoor参数不需要改，梯控支持上行下行召梯，对具体楼层房间号授权
+  (4) SIP协议栈中账号支持displayname参数，这样中心管理机可以显示来电可读名称，由 ip.dat中的别名指定
+~~~
