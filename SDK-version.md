@@ -997,4 +997,9 @@ newest:
   (2) 增加dnake目录，包含完整的device.ini,ip.dat
   (3) opendoor参数不需要改，梯控支持上行下行召梯，对具体楼层房间号授权
   (4) SIP协议栈中账号支持displayname参数，这样中心管理机可以显示来电可读名称，由 ip.dat中的别名指定
+  (5) device.ini中[base]节点可以配置如下参数： 
+     group_address=238.9.9.1:8400
+     elevator_port=4008
+     dnake_key=XXX
+     以上三项不配置的就是默认值，目前能工作，如果项目上遇到参数变更，可以直接改这里。
 ~~~
