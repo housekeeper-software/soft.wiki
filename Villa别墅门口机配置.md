@@ -10,6 +10,12 @@ OEM目录：存放人脸激活数据，此目录更新固件不会删除。
 # 人脸识别引擎
 ~~~
 位于 /outdoor/app目录下，包含如下几个文件:
+libstdc++.so
+librknn_api.so
+libgomp.so.1
+libarcsoft_face_engine.so
+libarcsoft_face.so
+将以上文件删除，人脸识别就失效
 ~~~
 
 # app.json
