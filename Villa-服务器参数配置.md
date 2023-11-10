@@ -136,25 +136,33 @@
                "hash":"保密",
                "id":"保密",
                "name":"zz",
-               "resId":"保密"
+               "resId":"保密",
+               "feature":"base64", //optional
+               "expired":"UTC"  //optional
             },
             {
                "hash":"保密",
                "id":"保密",
                "name":"by",
-               "resId":"保密"
+               "resId":"保密",
+               "feature":"base64", //optional
+               "expired":"UTC"  //optional
             },
             {
                "hash":"保密",
                "id":"保密",
                "name":"ww",
-               "resId":"保密"
+               "resId":"保密",
+               "feature":"base64", //optional
+               "expired":"UTC"  //optional
             },
             {
                "hash":"保密",
                "id":"保密",
                "name":"yyy",
-               "resId":"保密"
+               "resId":"保密",
+               "feature":"base64", //optional
+               "expired":"UTC"  //optional
             }
          ]
       },
